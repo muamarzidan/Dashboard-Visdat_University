@@ -1,5 +1,6 @@
 import Papa from 'papaparse';
 
+
 const DATA_FILES = {
   summary: '/data/summary.json',
   timeSeries: '/data/time_series.json',
@@ -15,30 +16,25 @@ async function fetchJson(url) {
   if (!res.ok) {
     throw new Error(`Gagal memuat ${url} (HTTP ${res.status})`);
   }
+
   return res.json();
 }
 
-/**
- * Memuat seluruh kontrak data JSON & GeoJSON peta Brasil secara paralel.
- * Lokasi file mengacu pada Code/docs/DATA_CONTRACT.md.
- */
 export async function loadDashboardData() {
   const entries = Object.entries(DATA_FILES);
   const results = await Promise.all(
     entries.map(async ([key, url]) => [key, await fetchJson(url)])
   );
+
   return Object.fromEntries(results);
 }
 
-/**
- * Utilitas opsional jika tim analisis mengekspor tabel bersih berformat CSV
- * ke Code/web/public/data/*.csv.
- */
 export async function loadCleanedCsv(url) {
   const res = await fetch(url);
   if (!res.ok) {
     throw new Error(`Gagal memuat CSV ${url} (HTTP ${res.status})`);
   }
+
   const csvText = await res.text();
   return new Promise((resolve, reject) => {
     Papa.parse(csvText, {

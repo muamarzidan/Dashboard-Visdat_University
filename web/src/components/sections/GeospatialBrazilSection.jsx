@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import * as echarts from 'echarts';
 import { Play, Pause, RotateCcw } from 'lucide-react';
+
 import { EChartBox } from '../common/EChartBox';
 import { SectionHeader } from '../common/SectionHeader';
-import { InsightCallout } from '../common/InsightCallout';
+// import { InsightCallout } from '../common/InsightCallout';
 import { baseTooltip, getChartTokens } from '../../utils/chartTheme';
 import { formatBRL, formatDecimal, formatInt, formatMonthID } from '../../utils/formatters';
+
 
 let brazilMapRegistered = false;
 

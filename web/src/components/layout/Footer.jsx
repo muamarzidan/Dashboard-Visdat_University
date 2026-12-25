@@ -1,5 +1,7 @@
 import { ExternalLink, Database } from 'lucide-react';
+
 import { formatTimestampID } from '../../utils/formatters';
+
 
 export function Footer({ meta }) {
   return (

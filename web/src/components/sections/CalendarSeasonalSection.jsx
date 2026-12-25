@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
+
 import { EChartBox } from '../common/EChartBox';
 import { SectionHeader } from '../common/SectionHeader';
-import { InsightCallout } from '../common/InsightCallout';
+// import { InsightCallout } from '../common/InsightCallout';
 import { SERIES_PALETTE, baseTooltip, getChartTokens } from '../../utils/chartTheme';
 import { formatBRL, formatDateID, formatDecimal, formatInt } from '../../utils/formatters';
+
 
 export function CalendarSeasonalSection({ calendar, isDark }) {
   const [metric, setMetric] = useState('orders'); // 'orders' | 'gmv'

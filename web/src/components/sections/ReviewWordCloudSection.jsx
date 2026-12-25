@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
+
 import { EChartBox } from '../common/EChartBox';
 import { SectionHeader } from '../common/SectionHeader';
-import { InsightCallout } from '../common/InsightCallout';
+// import { InsightCallout } from '../common/InsightCallout';
 import { baseTooltip, getChartTokens } from '../../utils/chartTheme';
 import { formatDecimal, formatInt } from '../../utils/formatters';
+
 
 const POSITIVE_COLORS = ['#0F766E', '#0D9488', '#059669', '#2563EB', '#0284C7', '#14B8A6'];
 const NEGATIVE_COLORS = ['#DC2626', '#E11D48', '#D97706', '#B91C1C', '#EA580C', '#9F1239'];

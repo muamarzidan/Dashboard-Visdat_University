@@ -1,5 +1,6 @@
 import { BarChart3, Moon, Sun, CalendarRange } from 'lucide-react';
 
+
 const NAV_ITEMS = [
   { id: 'overview', label: 'Ringkasan' },
   { id: 'trend', label: 'Tren & Fit' },

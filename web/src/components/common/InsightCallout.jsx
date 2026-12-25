@@ -1,5 +1,6 @@
 import { Info, AlertTriangle } from 'lucide-react';
 
+
 export function InsightCallout({ title, children, tone = 'info' }) {
   const styles =
     tone === 'warning'

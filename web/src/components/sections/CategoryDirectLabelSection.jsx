@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
+
 import { EChartBox } from '../common/EChartBox';
 import { SectionHeader } from '../common/SectionHeader';
-import { InsightCallout } from '../common/InsightCallout';
+// import { InsightCallout } from '../common/InsightCallout';
 import { CATEGORY_COLORS, baseTooltip, getChartTokens } from '../../utils/chartTheme';
 import { formatBRL, formatInt, formatMonthID } from '../../utils/formatters';
+
 
 export function CategoryDirectLabelSection({ categories, periodMode, isDark }) {
   const [metric, setMetric] = useState('items'); // 'items' | 'gmv'

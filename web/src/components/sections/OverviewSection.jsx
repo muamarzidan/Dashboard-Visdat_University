@@ -1,5 +1,7 @@
 import { ShoppingBag, Wallet, Truck, Star, MapPin, AlertTriangle } from 'lucide-react';
+
 import { formatInt, formatBRL, formatDecimal } from '../../utils/formatters';
+
 
 export function OverviewSection({ summary, periodMode }) {
   const kpi = summary.kpi[periodMode];

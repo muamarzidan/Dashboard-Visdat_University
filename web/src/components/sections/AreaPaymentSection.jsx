@@ -1,9 +1,11 @@
 import { useMemo, useState } from 'react';
+
 import { EChartBox } from '../common/EChartBox';
 import { SectionHeader } from '../common/SectionHeader';
-import { InsightCallout } from '../common/InsightCallout';
+// import { InsightCallout } from '../common/InsightCallout';
 import { SERIES_PALETTE, baseTooltip, getChartTokens } from '../../utils/chartTheme';
 import { formatBRL, formatDecimal, formatInt, formatMonthID } from '../../utils/formatters';
+
 
 const PAYMENT_META = [
   { key: 'credit_card', label: 'Kartu Kredit', color: '#0F766E' },

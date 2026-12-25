@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { RefreshCw, AlertCircle } from 'lucide-react';
+
 import { loadDashboardData } from './services/dataLoader';
 import { useTheme } from './hooks/useTheme';
 import { TopNav } from './components/layout/TopNav';
@@ -11,7 +12,8 @@ import { CategoryDirectLabelSection } from './components/sections/CategoryDirect
 import { CalendarSeasonalSection } from './components/sections/CalendarSeasonalSection';
 import { GeospatialBrazilSection } from './components/sections/GeospatialBrazilSection';
 import { ReviewWordCloudSection } from './components/sections/ReviewWordCloudSection';
-import { MethodologySection } from './components/sections/MethodologySection';
+// import { MethodologySection } from './components/sections/MethodologySection';
+
 
 export default function App() {
   const { isDark, toggleTheme } = useTheme();

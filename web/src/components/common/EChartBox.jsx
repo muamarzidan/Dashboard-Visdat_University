@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import * as echarts from 'echarts';
 import 'echarts-wordcloud';
 
+
 export function EChartBox({ option, height = 360, className = '', onChartReady }) {
   const containerRef = useRef(null);
   const instanceRef = useRef(null);
