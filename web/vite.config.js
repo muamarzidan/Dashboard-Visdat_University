@@ -9,9 +9,10 @@ export default defineConfig({
       output: {
         manualChunks: {
           echarts: ['echarts', 'echarts-wordcloud'],
-          vendor: ['react', 'react-dom', 'lucide-react', 'papaparse'],
+          vendor: ['react', 'react-dom', 'lucide-react', 'papaparse', 'motion'],
         },
       },
     },
   },
 });
+

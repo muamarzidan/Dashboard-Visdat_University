@@ -2,20 +2,25 @@ import { useMemo, useState } from 'react';
 
 import { EChartBox } from '../common/EChartBox';
 import { SectionHeader } from '../common/SectionHeader';
-// import { InsightCallout } from '../common/InsightCallout';
+import { SegmentedControl } from '../common/SegmentedControl';
 import { SERIES_PALETTE, baseTooltip, getChartTokens } from '../../utils/chartTheme';
 import { formatBRL, formatDecimal, formatInt, formatMonthID } from '../../utils/formatters';
 
-
 const PAYMENT_META = [
-  { key: 'credit_card', label: 'Kartu Kredit', color: '#0F766E' },
-  { key: 'boleto', label: 'Boleto (Transfer Brasil)', color: '#2563EB' },
-  { key: 'voucher', label: 'Voucher', color: '#D97706' },
-  { key: 'debit_card', label: 'Kartu Debit', color: '#7C3AED' },
+  { key: 'credit_card', label: 'Kartu Kredit', color: '#0071E3' },
+  { key: 'boleto', label: 'Boleto (Transfer Brasil)', color: '#0D9488' },
+  { key: 'voucher', label: 'Voucher', color: '#FF9500' },
+  { key: 'debit_card', label: 'Kartu Debit', color: '#5856D6' },
+];
+
+const VIEW_OPTIONS = [
+  { key: 'stacked', label: 'Stacked Pembayaran' },
+  { key: 'cumulative_gmv', label: 'Akumulasi GMV' },
+  { key: 'cumulative_orders', label: 'Akumulasi Order' },
 ];
 
 export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
-  const [viewMode, setViewMode] = useState('stacked'); // 'stacked' | 'cumulative_gmv' | 'cumulative_orders'
+  const [viewMode, setViewMode] = useState('stacked');
   const monthly = timeSeries[periodMode].monthly;
   const tokens = useMemo(() => getChartTokens(isDark), [isDark]);
 
@@ -33,7 +38,8 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
 
     if (viewMode === 'stacked') {
       return {
-        animationDuration: 450,
+        animationDuration: 420,
+        animationEasing: 'cubicOut',
         tooltip: {
           ...baseTooltip(tokens),
           trigger: 'axis',
@@ -48,7 +54,7 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
                 (p) =>
                   `<div style="display:flex;justify-content:space-between;gap:16px;margin-top:4px;">
                     <span>${p.marker}${p.seriesName}</span>
-                    <strong style="font-family:JetBrains Mono,monospace;">${formatBRL(p.value)}</strong>
+                    <strong style="font-family:ui-monospace,SF Mono,JetBrains Mono,monospace;">${formatBRL(p.value)}</strong>
                   </div>`
               )
               .join('');
@@ -56,7 +62,7 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
               ${rows}
               <div style="border-top:1px solid ${tokens.tooltipBorder};margin-top:6px;padding-top:6px;display:flex;justify-content:space-between;">
                 <span>Total Pembayaran</span>
-                <strong style="font-family:JetBrains Mono,monospace;">${formatBRL(total)}</strong>
+                <strong style="font-family:ui-monospace,SF Mono,JetBrains Mono,monospace;">${formatBRL(total)}</strong>
               </div>`;
           },
         },
@@ -79,14 +85,15 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
           axisLabel: {
             color: tokens.textMuted,
             fontSize: 11,
-            formatter: (v) => (v >= 1_000_000 ? `R$ ${(v / 1_000_000).toFixed(1)}Jt` : `R$ ${Math.round(v / 1_000)}Rb`),
+            formatter: (v) =>
+              v >= 1_000_000 ? `R$ ${(v / 1_000_000).toFixed(1)}Jt` : `R$ ${Math.round(v / 1_000)}Rb`,
           },
         },
         series: PAYMENT_META.map((pm) => ({
           name: pm.label,
           type: 'line',
           stack: 'payments',
-          smooth: 0.2,
+          smooth: 0.22,
           showSymbol: false,
           lineStyle: { width: 1.5, color: pm.color },
           itemStyle: { color: pm.color },
@@ -98,10 +105,11 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
 
     const isGmv = viewMode === 'cumulative_gmv';
     const dataSeries = isGmv ? monthly.cumulative_gmv : monthly.cumulative_orders;
-    const color = isGmv ? SERIES_PALETTE.primary : SERIES_PALETTE.secondary;
+    const color = isGmv ? SERIES_PALETTE.teal : SERIES_PALETTE.primary;
 
     return {
-      animationDuration: 450,
+      animationDuration: 420,
+      animationEasing: 'cubicOut',
       tooltip: {
         ...baseTooltip(tokens),
         trigger: 'axis',
@@ -109,7 +117,7 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
           const p = params?.[0];
           if (!p) return '';
           return `<div style="font-weight:700;margin-bottom:4px;">${formatMonthID(p.axisValue)}</div>
-            <div>${p.marker}${p.seriesName}: <strong style="font-family:JetBrains Mono,monospace;">${
+            <div>${p.marker}${p.seriesName}: <strong style="font-family:ui-monospace,SF Mono,JetBrains Mono,monospace;">${
             isGmv ? formatBRL(p.value) : `${formatInt(p.value)} order`
           }</strong></div>`;
         },
@@ -129,9 +137,7 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
           color: tokens.textMuted,
           fontSize: 11,
           formatter: (v) =>
-            isGmv
-              ? `R$ ${(v / 1_000_000).toFixed(0)}Jt`
-              : `${Math.round(v / 1_000)}Rb`,
+            isGmv ? `R$ ${(v / 1_000_000).toFixed(0)}Jt` : `${Math.round(v / 1_000)}Rb`,
         },
       },
       series: [
@@ -150,8 +156,11 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
               x2: 0,
               y2: 1,
               colorStops: [
-                { offset: 0, color: isGmv ? 'rgba(15, 118, 110, 0.38)' : 'rgba(37, 99, 235, 0.38)' },
-                { offset: 1, color: 'rgba(15, 118, 110, 0.02)' },
+                {
+                  offset: 0,
+                  color: isGmv ? 'rgba(13, 148, 136, 0.34)' : 'rgba(0, 113, 227, 0.32)',
+                },
+                { offset: 1, color: 'rgba(0, 113, 227, 0.02)' },
               ],
             },
           },
@@ -162,66 +171,40 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
   }, [monthly, viewMode, tokens]);
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-3">
       <SectionHeader
         id="area"
         title="Area Plot: Akumulasi Volume & Komposisi Metode Pembayaran"
-        badge="Wajib Rubrik · Plot 2"
-        description="Menekankan pertumbuhan volume nilai transaksi kumulatif dan kontribusi tiap metode pembayaran sepanjang periode."
         rightSlot={
-          <div className="inline-flex rounded-lg border border-slate-200 bg-slate-100 p-0.5 dark:border-slate-700 dark:bg-slate-900">
-            {[
-              { key: 'stacked', label: 'Stacked Pembayaran' },
-              { key: 'cumulative_gmv', label: 'Akumulasi GMV' },
-              { key: 'cumulative_orders', label: 'Akumulasi Order' },
-            ].map((tab) => (
-              <button
-                key={tab.key}
-                type="button"
-                onClick={() => setViewMode(tab.key)}
-                className={`rounded-md px-3 py-1 text-xs font-semibold transition-colors cursor-pointer ${
-                  viewMode === tab.key
-                    ? 'bg-white text-slate-900 shadow-xs dark:bg-slate-800 dark:text-white'
-                    : 'text-slate-600 dark:text-slate-400'
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
+          <SegmentedControl
+            options={VIEW_OPTIONS}
+            value={viewMode}
+            onChange={setViewMode}
+            layoutId="area-view-mode"
+            ariaLabel="Mode area plot"
+          />
         }
       />
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-6 dark:border-slate-800 dark:bg-slate-900/90 space-y-5">
+      <div className="apple-surface rounded-[22px] p-4 sm:p-6 space-y-5">
         <EChartBox option={option} height={360} />
 
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           {paymentTotals.map((pt) => (
-            <div
-              key={pt.key}
-              className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950/50"
-            >
-              <div className="flex items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-400">
+            <div key={pt.key} className="apple-inset rounded-2xl px-3.5 py-3">
+              <div className="flex items-center gap-2 text-xs font-medium text-[#6E6E73] dark:text-[#98989D]">
                 <span className="h-2.5 w-2.5 rounded-full shrink-0" style={{ backgroundColor: pt.color }} />
                 <span className="truncate">{pt.label}</span>
               </div>
-              <p className="mt-1 font-mono text-base font-bold tabular-nums text-slate-900 dark:text-white">
+              <p className="mt-1.5 font-mono text-base font-bold tabular-nums text-[#1D1D1F] dark:text-[#F5F5F7]">
                 {formatDecimal(pt.share, 1)}%
               </p>
-              <p className="font-mono text-[11px] text-slate-500 dark:text-slate-400">
+              <p className="font-mono text-[11px] tabular-nums text-[#6E6E73] dark:text-[#98989D]">
                 {formatBRL(pt.total, true)}
               </p>
             </div>
           ))}
         </div>
-
-        {/* <InsightCallout title="Dominasi Kartu Kredit & Peran Boleto di Pasar Brasil">
-          <strong>Kartu Kredit</strong> mendominasi sekitar{' '}
-          <strong className="font-mono">{formatDecimal(paymentTotals[0]?.share, 1)}%</strong> total nilai transaksi
-          (didukung kebiasaan cicilan di Brasil), disusul <strong>Boleto Bancário</strong> (
-          <strong className="font-mono">{formatDecimal(paymentTotals[1]?.share, 1)}%</strong>) sebagai metode transfer
-          tunai populer bagi pembeli tanpa kartu kredit.
-        </InsightCallout> */}
       </div>
     </section>
   );
