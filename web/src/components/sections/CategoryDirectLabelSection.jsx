@@ -164,12 +164,12 @@ export function CategoryDirectLabelSection({ categories, periodMode, isDark }) {
 
         <EChartBox option={option} height={380} />
 
-        <InsightCallout title="Pergeseran Pemimpin Kategori Sepanjang 2017–2018">
+        {/* <InsightCallout title="Pergeseran Pemimpin Kategori Sepanjang 2017–2018">
           <strong>Bed Bath Table</strong> memimpin total volume item (
           <strong className="font-mono">{formatInt(catData.series[0]?.total_items)}</strong> item), namun{' '}
           <strong>Health &amp; Beauty</strong> tumbuh paling agresif pada pertengahan 2018 hingga menyalip di
           beberapa bulan terakhir sekaligus menjadi pemimpin <strong>GMV</strong> tertinggi.
-        </InsightCallout>
+        </InsightCallout> */}
       </div>
     </section>
   );

@@ -167,14 +167,14 @@ export function ReviewWordCloudSection({ reviews, isDark }) {
           </div>
         </div>
 
-        <InsightCallout title="Faktor Pemicu Kepuasan vs Keluhan Pelanggan">
+        {/* <InsightCallout title="Faktor Pemicu Kepuasan vs Keluhan Pelanggan">
           Pada ulasan <strong>Positif (4–5★)</strong>, kata <code>prazo</code> (tenggat waktu),{' '}
           <code>antes</code> (lebih awal), <code>rápida</code> (cepat), dan <code>recomendo</code> menunjukkan bahwa
           pengiriman lebih cepat dari estimasi adalah pendorong kepuasan terbesar. Sebaliknya, pada ulasan{' '}
           <strong>Negatif (1–2★)</strong>, keluhan berpusat pada <code>aguardando</code> (masih menunggu),{' '}
           <code>correios</code> (jasa pos), <code>errado</code> (salah barang), <code>defeito</code> (cacat), dan{' '}
           <code>devolução</code> (pengembalian barang).
-        </InsightCallout>
+        </InsightCallout> */}
       </div>
     </section>
   );

@@ -296,7 +296,7 @@ export function TrendAnalysisSection({ timeSeries, periodMode, isDark }) {
         <EChartBox option={option} height={410} />
 
         {/* Dynamic analytical readout: NaN Trade-off + Polyfit R² */}
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+        {/* <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <InsightCallout title="Trade-off Window Moving Average (Efek NaN di Awal Periode)">
             Semakin besar jendela <em>Moving Average</em>, fluktuasi harian (<em>noise</em>) makin halus, tetapi
             semakin banyak titik awal yang hilang (<code>NaN</code>):{' '}
@@ -340,7 +340,7 @@ export function TrendAnalysisSection({ timeSeries, periodMode, isDark }) {
               </>
             )}
           </InsightCallout>
-        </div>
+        </div> */}
       </div>
     </section>
   );

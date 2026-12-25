@@ -188,13 +188,13 @@ export function CalendarSeasonalSection({ calendar, isDark }) {
             </div>
           </div>
 
-          <InsightCallout title="Pola Musiman Mingguan & Anomali Black Friday">
+          {/* <InsightCallout title="Pola Musiman Mingguan & Anomali Black Friday">
             Transaksi tertinggi terjadi pada <strong>Senin–Selasa</strong> dan turun signifikan sekitar{' '}
             <strong>25–30% pada Sabtu–Minggu</strong>. Lonjakan ekstrem tunggal terjadi pada{' '}
             <strong>{formatDateID(calendar.peak_day.date)}</strong> (<em>{calendar.peak_day.label}</em>) dengan{' '}
             <strong className="font-mono">{formatInt(calendar.peak_day.orders)}</strong> order (
             <strong className="font-mono">{formatBRL(calendar.peak_day.gmv)}</strong>).
-          </InsightCallout>
+          </InsightCallout> */}
         </div>
       </div>
     </section>

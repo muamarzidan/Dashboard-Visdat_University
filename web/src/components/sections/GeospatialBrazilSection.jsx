@@ -332,14 +332,14 @@ export function GeospatialBrazilSection({ geospatial, brazilGeo, isDark }) {
           </div>
         </div>
 
-        <InsightCallout title="Konsentrasi Pasar di Sudeste & Kesenjangan Logistik Norte/Nordeste">
+        {/* <InsightCallout title="Konsentrasi Pasar di Sudeste & Kesenjangan Logistik Norte/Nordeste">
           Negara bagian <strong>São Paulo (SP)</strong> sendiri menyumbang{' '}
           <strong className="font-mono">{formatDecimal(spShare, 1)}%</strong> total pesanan nasional dengan rata-rata
           pengiriman tercepat (<strong>{formatDecimal(stateMetaMap.SP?.avg_delivery_days, 1)} hari</strong>).
           Sebaliknya, wilayah <em>Norte</em> &amp; <em>Nordeste</em> seperti <strong>RR, AP, AM, dan AL</strong>{' '}
           membutuhkan waktu kirim <strong>20–29 hari</strong> karena jarak dari pusat penjual yang terkonsentrasi di
           tenggara Brasil.
-        </InsightCallout>
+        </InsightCallout> */}
       </div>
     </section>
   );

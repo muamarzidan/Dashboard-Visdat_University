@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { id: 'calendar', label: 'Kalender' },
   { id: 'geospatial', label: 'Peta Brasil' },
   { id: 'reviews', label: 'WordCloud' },
-  { id: 'methodology', label: 'Metodologi' },
+  // { id: 'methodology', label: 'Metodologi' },
 ];
 
 export function TopNav({ periodMode, onPeriodChange, isDark, onToggleTheme }) {

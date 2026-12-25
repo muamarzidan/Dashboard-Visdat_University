@@ -106,7 +106,7 @@ export default function App() {
               isDark={isDark}
             />
             <ReviewWordCloudSection reviews={data.reviews} isDark={isDark} />
-            <MethodologySection summary={data.summary} />
+            {/* <MethodologySection summary={data.summary} /> */}
           </>
         )}
       </main>

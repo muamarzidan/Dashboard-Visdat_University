@@ -47,11 +47,11 @@ export function OverviewSection({ summary, periodMode }) {
 
   return (
     <section id="overview" className="scroll-mt-24 space-y-6">
+      <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white leading-tight">
+        Analisis Transaksi &amp; Tren E-Commerce Olist Brasil
+      </h1>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-3xl space-y-2">
-          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-[-0.025em] text-slate-900 dark:text-white leading-tight">
-            Analisis Transaksi &amp; Tren E-Commerce Olist Brasil
-          </h1>
           <p className="text-sm sm:text-base leading-relaxed text-slate-600 dark:text-slate-300">
             Eksplorasi deret waktu, penghalusan tren (<em>Moving Average</em> &amp; <em>Polynomial Fitting</em>),
             sebaran geospasial 27 negara bagian Brasil, dan sentimen ulasan pelanggan berbasis data transaksi nyata
@@ -74,12 +74,12 @@ export function OverviewSection({ summary, periodMode }) {
         <div className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950 dark:border-amber-800/80 dark:bg-amber-950/35 dark:text-amber-100 flex items-start gap-3">
           <AlertTriangle className="h-4 w-4 mt-0.5 shrink-0 text-amber-600 dark:text-amber-400" />
           <p>
-            <strong>Catatan Mode Data Mentah:</strong> Rentang Sep–Des 2016 hanya memuat{' '}
+            <strong>Catatan Mode Data Mentah:</strong> Rentang Sep-Des 2016 hanya memuat{' '}
             <span className="font-mono font-semibold">{formatInt(notes.excluded_2016_orders)}</span> order (Nov 2016 kosong)
             dan Sep–Okt 2018 hanya{' '}
             <span className="font-mono font-semibold">{formatInt(notes.excluded_2018_tail_orders)}</span> order karena
             pemotongan periode pencatatan dataset. Perhatikan bagaimana ujung kurva <em>Moving Average</em> &amp;{' '}
-            <em>Polynomial Fit</em> turun tajam dibanding mode bersih <strong>2017–2018</strong>.
+            <em>Polynomial Fit</em> turun tajam dibanding mode bersih <strong>2017-2018</strong>.
           </p>
         </div>
       )}

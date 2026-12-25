@@ -11,7 +11,7 @@ export function Footer({ meta }) {
               Dashboard Visualisasi Data E-Commerce Olist Brasil
             </p>
             <p className="text-xs text-slate-600 dark:text-slate-400">
-              Tugas Besar UAS CAK4XBB3 Visualisasi Data — S1 Informatika · Frontend Vite + React + Apache ECharts
+              Tugas Besar UAS CAK4XBB3 Visualisasi Data - S1 Informatika · Frontend Vite + React + Apache ECharts
             </p>
           </div>
 

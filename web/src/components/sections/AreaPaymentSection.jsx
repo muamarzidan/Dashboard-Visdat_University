@@ -213,13 +213,13 @@ export function AreaPaymentSection({ timeSeries, periodMode, isDark }) {
           ))}
         </div>
 
-        <InsightCallout title="Dominasi Kartu Kredit & Peran Boleto di Pasar Brasil">
+        {/* <InsightCallout title="Dominasi Kartu Kredit & Peran Boleto di Pasar Brasil">
           <strong>Kartu Kredit</strong> mendominasi sekitar{' '}
           <strong className="font-mono">{formatDecimal(paymentTotals[0]?.share, 1)}%</strong> total nilai transaksi
           (didukung kebiasaan cicilan di Brasil), disusul <strong>Boleto Bancário</strong> (
           <strong className="font-mono">{formatDecimal(paymentTotals[1]?.share, 1)}%</strong>) sebagai metode transfer
           tunai populer bagi pembeli tanpa kartu kredit.
-        </InsightCallout>
+        </InsightCallout> */}
       </div>
     </section>
   );
