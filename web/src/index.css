@@ -21,9 +21,29 @@
     color-scheme: dark;
   }
 
-  /* Smooth theme brightness transitions (Rule #14: avoid abrupt brightness jumps) */
+  /* Smooth theme brightness transitions when radial view transition isn't active */
   body {
     transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  /* Freeze CSS transitions during View Transition snapshot capture so the circular reveal is razor-sharp */
+  html[data-theme-transitioning],
+  html[data-theme-transitioning] * {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 9999;
   }
 
   button,

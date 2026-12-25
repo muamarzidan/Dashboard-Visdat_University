@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { BarChart3, Moon, Sun, CalendarRange } from 'lucide-react';
+import { BarChart3, Moon, Sun, CalendarRange, ChevronDown } from 'lucide-react';
 
 import { SegmentedControl } from '../common/SegmentedControl';
 
@@ -81,7 +81,7 @@ export function TopNav({ periodMode, onPeriodChange, isDark, onToggleTheme }) {
             onClick={() => setActiveId('overview')}
             className="flex items-center gap-2.5 shrink-0 apple-press rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3]"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#0071E3] text-white shadow-[0_2px_8px_rgba(0,113,227,0.32)] dark:bg-[#0A84FF]">
+            <span className="hidden sm:flex h-9 w-9 items-center justify-center rounded-[11px] bg-[#0071E3] text-white shadow-[0_2px_8px_rgba(0,113,227,0.32)] dark:bg-[#0A84FF]">
               <BarChart3 className="h-[18px] w-[18px]" />
             </span>
             <div className="leading-tight">
@@ -89,7 +89,7 @@ export function TopNav({ periodMode, onPeriodChange, isDark, onToggleTheme }) {
                 Olist Brasil
               </span>
               <span className="block text-[11px] font-medium apple-micro text-[#6E6E73] dark:text-[#98989D]">
-                Visualisasi Kelompok COD 
+                Kelompok COD 
               </span>
             </div>
           </a>
@@ -125,15 +125,54 @@ export function TopNav({ periodMode, onPeriodChange, isDark, onToggleTheme }) {
           </nav>
 
           <div className="flex items-center gap-2">
-            <SegmentedControl
-              options={PERIOD_OPTIONS}
-              value={periodMode}
-              onChange={onPeriodChange}
-              layoutId="global-period-mode"
-              ariaLabel="Filter periode data"
-              rounded="full"
-              size="xs"
-            />
+            {/* Mobile (< sm): Apple-styled select dropdown with custom chevron arrow */}
+            <div className="relative inline-flex items-center sm:hidden">
+              <CalendarRange
+                aria-hidden="true"
+                className={`pointer-events-none absolute left-2.5 h-3.5 w-3.5 ${
+                  periodMode === 'clean'
+                    ? 'text-[#0071E3] dark:text-[#0A84FF]'
+                    : 'text-[#B45309] dark:text-[#FF9F0A]'
+                }`}
+              />
+              <select
+                aria-label="Filter periode data"
+                value={periodMode}
+                onChange={(e) => onPeriodChange(e.target.value)}
+                className={`appearance-none rounded-full pl-8 pr-7 py-1.5 text-xs font-semibold bg-white dark:bg-[#2C2C2E] border border-black/[0.08] dark:border-white/[0.12] shadow-[0_1px_3px_rgba(0,0,0,0.08)] cursor-pointer apple-press focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0071E3] ${
+                  periodMode === 'clean'
+                    ? 'text-[#0071E3] dark:text-[#0A84FF]'
+                    : 'text-[#B45309] dark:text-[#FF9F0A]'
+                }`}
+              >
+                {PERIOD_OPTIONS.map((opt) => (
+                  <option
+                    key={opt.key}
+                    value={opt.key}
+                    className="bg-white text-[#1D1D1F] dark:bg-[#1C1C1E] dark:text-[#F5F5F7]"
+                  >
+                    {opt.label}
+                  </option>
+                ))}
+              </select>
+              <ChevronDown
+                aria-hidden="true"
+                className="pointer-events-none absolute right-2.5 h-3.5 w-3.5 text-[#6E6E73] dark:text-[#98989D]"
+              />
+            </div>
+
+            {/* Tablet & Desktop (sm+): Apple interruptible spring segmented control */}
+            <div className="hidden sm:inline-flex">
+              <SegmentedControl
+                options={PERIOD_OPTIONS}
+                value={periodMode}
+                onChange={onPeriodChange}
+                layoutId="global-period-mode"
+                ariaLabel="Filter periode data"
+                rounded="full"
+                size="xs"
+              />
+            </div>
 
             <button
               type="button"
