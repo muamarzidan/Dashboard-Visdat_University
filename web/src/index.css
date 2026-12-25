@@ -3,22 +3,58 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", SFMono-Regular, monospace;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     color-scheme: light;
+    scroll-padding-top: 5.5rem;
   }
 
   html.dark {
     color-scheme: dark;
   }
 
+  /* Smooth theme brightness transitions when radial view transition isn't active */
+  body {
+    transition: background-color 260ms ease, color 260ms ease;
+  }
+
+  /* Freeze CSS transitions during View Transition snapshot capture so the circular reveal is razor-sharp */
+  html[data-theme-transitioning],
+  html[data-theme-transitioning] * {
+    transition: none !important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-old(root) {
+    z-index: 1;
+  }
+
+  ::view-transition-new(root) {
+    z-index: 9999;
+  }
+
+  button,
+  a,
+  input,
+  select {
+    touch-action: manipulation;
+  }
+
   ::selection {
-    background-color: rgba(15, 118, 110, 0.22);
+    background-color: rgba(0, 113, 227, 0.2);
     color: inherit;
   }
 
@@ -27,7 +63,79 @@
   }
 }
 
-/* Custom subtle scrollbar harmonized with light/dark surfaces */
+/* Apple Optical Typography helpers (Rule #15: size-specific tracking & leading) */
+.apple-display {
+  font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  font-optical-sizing: auto;
+}
+
+.apple-heading {
+  font-size: clamp(1.18rem, 1.8vw, 1.45rem);
+  line-height: 1.18;
+  letter-spacing: -0.022em;
+  font-optical-sizing: auto;
+}
+
+.apple-micro {
+  letter-spacing: 0.008em;
+}
+
+/* Rule #1: Response — instant feedback on pointer-down */
+.apple-press {
+  transition: transform 100ms ease-out, background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.apple-press:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Rule #12: Materials & Depth — Apple elevated card & translucent chrome */
+.apple-surface {
+  background-color: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px -14px rgba(0, 0, 0, 0.08);
+  transition: background-color 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
+}
+
+.dark .apple-surface {
+  background-color: #161618;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 28px -16px rgba(0, 0, 0, 0.65);
+}
+
+.apple-inset {
+  background-color: #f5f5f7;
+  border: 1px solid rgba(0, 0, 0, 0.045);
+}
+
+.dark .apple-inset {
+  background-color: #1f1f22;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.apple-chrome {
+  background-color: rgba(245, 245, 247, 0.74);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  transition: background-color 260ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.dark .apple-chrome {
+  background-color: rgba(14, 14, 16, 0.74);
+}
+
+/* Hide mobile horizontal nav scrollbar cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle harmonized scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
@@ -38,10 +146,47 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: rgba(100, 116, 139, 0.35);
+  background-color: rgba(110, 110, 115, 0.34);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(100, 116, 139, 0.55);
+  background-color: rgba(110, 110, 115, 0.56);
+}
+
+/* Rule #14: Accessibility — Reduced Motion, Reduced Transparency, High Contrast */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .apple-press:active {
+    transform: none !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 120ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .apple-chrome {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .dark .apple-chrome {
+    background-color: #161618 !important;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .apple-surface {
+    border-color: rgba(0, 0, 0, 0.28) !important;
+  }
+  .dark .apple-surface {
+    border-color: rgba(255, 255, 255, 0.32) !important;
+  }
 }

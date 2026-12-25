@@ -1,33 +1,38 @@
 export const SERIES_PALETTE = {
-  primary: '#0F766E',   // Deep Teal
-  secondary: '#2563EB', // Editorial Cobalt
-  amber: '#D97706',     // Highlight / Black Friday / MA-30
-  rose: '#DC2626',      // Polyfit / Negative review
-  violet: '#7C3AED',    // Category / MA-14
-  emerald: '#059669',   // Positive review / Linear fit
-  slate: '#64748B',
+  primary: '#0071E3',   // Apple System Blue
+  teal: '#0D9488',      // Balanced Teal
+  secondary: '#0A84FF', // Bright Blue
+  amber: '#F59E0B',     // Apple System Orange / Highlight
+  rose: '#FF3B30',      // Apple System Red
+  violet: '#5856D6',    // Apple System Indigo
+  emerald: '#28A745',   // Apple System Green
+  slate: '#8E8E93',     // Apple System Gray
 };
 
 export const CATEGORY_COLORS = [
-  '#0F766E', // Bed Bath Table
-  '#2563EB', // Health & Beauty
-  '#D97706', // Sports & Leisure
-  '#7C3AED', // Furniture & Decor
-  '#E11D48', // Computers & Accessories
+  '#0071E3', // Bed Bath Table
+  '#0D9488', // Health & Beauty
+  '#FF9500', // Sports & Leisure
+  '#5856D6', // Furniture & Decor
+  '#FF2D55', // Computers & Accessories
 ];
 
 export function getChartTokens(isDark) {
   return {
-    textPrimary: isDark ? '#F1F5F9' : '#0F172A',
-    textMuted: isDark ? '#94A3B8' : '#475569',
-    axisLine: isDark ? '#334155' : '#CBD5E1',
-    splitLine: isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)',
-    tooltipBg: isDark ? 'rgba(15, 23, 42, 0.96)' : 'rgba(255, 255, 255, 0.97)',
-    tooltipBorder: isDark ? '#334155' : '#E2E8F0',
-    surfaceCard: isDark ? '#111827' : '#FFFFFF',
-    mapEmpty: isDark ? '#1E293B' : '#E2E8F0',
-    mapBorder: isDark ? '#0F172A' : '#FFFFFF',
-    rawLine: isDark ? 'rgba(148, 163, 184, 0.45)' : 'rgba(100, 116, 139, 0.42)',
+    textPrimary: isDark ? '#F5F5F7' : '#1D1D1F',
+    textMuted: isDark ? '#98989D' : '#6E6E73',
+    axisLine: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.12)',
+    splitLine: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+    tooltipBg: isDark ? 'rgba(28, 28, 30, 0.88)' : 'rgba(255, 255, 255, 0.90)',
+    tooltipBorder: isDark ? 'rgba(255, 255, 255, 0.14)' : 'rgba(0, 0, 0, 0.08)',
+    surfaceCard: isDark ? '#161618' : '#FFFFFF',
+    mapEmpty: isDark ? '#242428' : '#E8E8ED',
+    mapBorder: isDark ? '#161618' : '#FFFFFF',
+    rawLine: isDark ? 'rgba(152, 152, 157, 0.42)' : 'rgba(110, 110, 115, 0.38)',
+    peakBg: isDark ? 'rgba(255, 159, 10, 0.24)' : '#FEF3C7',
+    peakBorder: isDark ? '#FF9F0A' : '#F59E0B',
+    peakText: isDark ? '#FFE082' : '#78350F',
+    peakDot: isDark ? '#FF9F0A' : '#D97706',
   };
 }
 
@@ -36,12 +41,13 @@ export function baseTooltip(tokens) {
     backgroundColor: tokens.tooltipBg,
     borderColor: tokens.tooltipBorder,
     borderWidth: 1,
-    padding: [10, 12],
+    padding: [10, 13],
     textStyle: {
       color: tokens.textPrimary,
-      fontFamily: '"Plus Jakarta Sans", sans-serif',
+      fontFamily: '-apple-system, BlinkMacSystemFont, "SF Pro Text", "Plus Jakarta Sans", sans-serif',
       fontSize: 12,
     },
-    extraCssText: 'border-radius: 10px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.14);',
+    extraCssText:
+      'border-radius: 14px; backdrop-filter: blur(18px) saturate(180%); -webkit-backdrop-filter: blur(18px) saturate(180%); box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.18);',
   };
 }
